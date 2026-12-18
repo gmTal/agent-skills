@@ -1,0 +1,7 @@
+interface:
+  display_name: "PR Review"
+  short_description: "Review GitHub PRs for regressions and data integrity"
+  default_prompt: "Use $pr-review to review this GitHub pull request independently."
+
+policy:
+  allow_implicit_invocation: true
