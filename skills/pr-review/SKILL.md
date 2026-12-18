@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: "Automatically use for independent adversarial review whenever the user supplies a GitHub pull request URL for review, including a bare https://github.com/OWNER/REPO/pull/NUMBER link or its Files changed view. Recognize English and Russian review requests. Review any project in read-only mode by default, emphasizing robotics, data collection, data integrity, state transitions, edge cases, backward compatibility and documentation consistency. Return findings in Russian and a ready-to-paste implementation prompt in English."
+description: "Automatically use for independent adversarial review whenever the user supplies a GitHub pull request URL for review, including a bare https://github.com/OWNER/REPO/pull/NUMBER link or its Files changed view. Recognize review requests regardless of the language used. Review any project in read-only mode by default, emphasizing robotics, data collection, data integrity, state transitions, edge cases, backward compatibility and documentation consistency. Return findings and a ready-to-paste implementation prompt, both in English."
 ---
 
 # Independent Adversarial PR Review
@@ -130,7 +130,7 @@ After initial review and challenge, use at most three extra verification rounds 
 
 ## 16. Final report
 
-Return the review report in Russian.
+Write the entire review report in English.
 
 Lead with assessment and verdicts, then confirmed findings with IDs, previous statuses, new regressions (cross-reference IDs), material risks and unresolved disputes, requirements and coverage, tests and CI, missing external or physical validation, blockers and actions, then the prompt.
 

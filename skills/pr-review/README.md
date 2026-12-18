@@ -2,7 +2,7 @@
 
 **Independent, read-only GitHub pull request reviews for Codex · v2.0**
 
-Give Codex a PR URL. It reviews the current commit against its merge base, looks for counterexamples in production code, and checks what CI actually ran. You get a **Russian review report** and one **English prompt** you can hand to the implementer.
+Give Codex a PR URL. It reviews the current commit against its merge base, looks for counterexamples in production code, and checks what CI actually ran. You get an **English review report** and one **English implementation prompt** you can hand to the implementer.
 
 The skill works across projects. Its [technical checklist](references/checks.md) goes particularly deep on robotics, teleoperation, data collection, and downstream data integrity.
 
@@ -17,8 +17,8 @@ $pr-review https://github.com/OWNER/REPO/pull/123
 With implicit invocation enabled, a bare PR link or its **Files changed** URL can also trigger the skill. For a follow-up, keep the previous report in context or attach it so Codex can match finding IDs.
 
 ```text
-Повторно проверь https://github.com/OWNER/REPO/pull/123.
-Убедись, что F-001 исправлен для всех групп и порядков входных данных.
+Review https://github.com/OWNER/REPO/pull/123 again.
+Verify that the fix for F-001 works across all groups and input orders.
 ```
 
 A follow-up checks the fix and reviews the entire current PR for new regressions.
@@ -63,11 +63,11 @@ Illustrative excerpt from a fictional PR. The contract allows each episode ID at
 
 > **F-001 · P1 · Partially fixed** — `select.py:5`
 >
-> Повторы внутри одной группы устранены. Ключ `(episode_id, group)` по-прежнему позволяет включить один эпизод в несколько групп.
+> The fix removes duplicates within each group. The key `(episode_id, group)` still allows the same episode to appear in multiple groups.
 >
-> Для входа `(E1, A, 1)`, `(E1, B, 2)`, `(E1, C, 3)` в итоговую выборку попадают три записи вместо максимум одной. Статистика завышает число уникальных эпизодов.
+> Given `(E1, A, 1)`, `(E1, B, 2)`, and `(E1, C, 3)`, the selector returns three records for E1 instead of at most one. This inflates the reported number of unique episodes.
 >
-> **Слияние — NO.** Нужно проверить уникальность по всему результату для всех шести перестановок.
+> **Ready for merge — NO.** Test all six input permutations and assert that each episode ID appears at most once across the entire output.
 
 The corresponding implementation prompt might read as follows.
 
